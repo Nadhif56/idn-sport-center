@@ -89,6 +89,7 @@ h2 { margin: 8px 0 16px; font-size: clamp(28px, 4vw, 42px); line-height: 1.14; l
 .registration-form input:focus, .registration-form select:focus, .registration-form textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(22,104,220,.12); }
 .registration-form button { width: 180px; margin-top: 8px; }
 .form-status { grid-column: 1 / -1; margin: 6px 0 0; color: #175c2a; font-size: 13px; }
+.form-status-error { color: #991b1b; }
 .location-grid { display: grid; grid-template-columns: .35fr .65fr; gap: 40px; align-items: stretch; }
 .location-grid address { color: var(--muted); font-style: normal; line-height: 1.7; }
 .location-grid iframe { width: 100%; min-height: 290px; border: 0; border-radius: 10px; background: #e3eaf4; }

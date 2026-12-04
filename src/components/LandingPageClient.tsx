@@ -95,7 +95,8 @@ export default function LandingPageClient({
   news: PublicNewsItem[];
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [regStatus, setRegStatus] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [activeArticle, setActiveArticle] = useState<PublicNewsItem | null>(null);
 
   async function handleLogout() {
@@ -277,13 +278,40 @@ export default function LandingPageClient({
             </div>
             <form
               className="registration-form"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                setSubmitted(true);
+                const formElement = event.currentTarget;
+                setSubmitting(true);
+                setRegStatus(null);
+                const formData = new FormData(formElement);
+                try {
+                  const res = await fetch("/api/registrations", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(Object.fromEntries(formData)),
+                  });
+                  const data = await res.json();
+                  if (!res.ok) {
+                    setRegStatus({ type: "error", text: data.error || "Gagal mengirim pendaftaran." });
+                  } else {
+                    setRegStatus({
+                      type: "ok",
+                      text: "Terima kasih! Pendaftaran Anda sudah tersimpan. Tim IDN Sport akan segera menghubungi Anda.",
+                    });
+                    formElement.reset();
+                  }
+                } catch {
+                  setRegStatus({
+                    type: "error",
+                    text: "Tidak dapat terhubung ke server. Silakan coba lagi.",
+                  });
+                } finally {
+                  setSubmitting(false);
+                }
               }}
             >
               <label htmlFor="name">Nama lengkap</label>
-              <input id="name" name="name" type="text" placeholder="Nama siswa" required />
+              <input id="name" name="name" type="text" placeholder="Nama siswa" minLength={2} required />
               <label htmlFor="phone">Nomor ponsel</label>
               <input id="phone" name="phone" type="tel" placeholder="Contoh: 0812..." required />
               <label htmlFor="sport">Pilih cabang olahraga</label>
@@ -295,10 +323,15 @@ export default function LandingPageClient({
               </select>
               <label htmlFor="message">Pesan</label>
               <textarea id="message" name="message" rows={4} placeholder="Pesan Anda" />
-              <button className="button button-primary" type="submit">Kirim Pendaftaran</button>
-              {submitted && (
-                <p className="form-status" role="status">
-                  Terima kasih. Formulir Anda siap diteruskan kepada tim IDN Sport.
+              <button className="button button-primary" type="submit" disabled={submitting}>
+                {submitting ? "Mengirim..." : "Kirim Pendaftaran"}
+              </button>
+              {regStatus && (
+                <p
+                  className={regStatus.type === "error" ? "form-status form-status-error" : "form-status"}
+                  role={regStatus.type === "error" ? "alert" : "status"}
+                >
+                  {regStatus.text}
                 </p>
               )}
             </form>
