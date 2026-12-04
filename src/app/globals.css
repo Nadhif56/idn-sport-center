@@ -41,9 +41,9 @@ h1 { max-width: 680px; margin: 14px 0 18px; font-size: clamp(38px, 5vw, 58px); l
 .stats div { display: grid; gap: 3px; }
 .stats dt { font-size: 24px; font-weight: 800; }
 .stats dd { margin: 0; color: var(--muted); font-size: 12px; }
-.hero-art { height: 410px; position: relative; border-radius: 12px; background: #aecaff url("/images/hero-placeholder.svg") center/cover no-repeat; overflow: hidden; }
-.hero-art::before { content: ""; position: absolute; width: 330px; height: 240px; left: 50%; bottom: -30px; transform: translateX(-50%); border-radius: 50% 50% 12px 12px; background: rgba(255,255,255,.24); }
-.art-label { position: absolute; top: 74px; left: 50%; transform: translateX(-50%); color: white; font-size: 12px; text-align: center; }
+.hero-art { height: 410px; position: relative; border-radius: 12px; background: #aecaff url("/images/hero-idn-sport.jpg") center 48%/cover no-repeat; overflow: hidden; }
+.hero-art::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 36, 68, 0.34) 0%, rgba(16, 36, 68, 0.02) 38%, rgba(16, 36, 68, 0.28) 100%); }
+.art-label { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); color: white; font-size: 12px; font-weight: 600; text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, .45); }
 .floating-card { position: absolute; left: 16px; right: 16px; bottom: 14px; display: grid; gap: 4px; padding: 16px 18px; border-radius: 9px; background: rgba(255,255,255,.96); box-shadow: var(--card-shadow); }
 .floating-card small { color: var(--muted); }
 .section { padding: 88px 0; }
@@ -51,9 +51,13 @@ h1 { max-width: 680px; margin: 14px 0 18px; font-size: clamp(38px, 5vw, 58px); l
 .section-kicker { color: var(--brand); font-size: 12px; font-weight: 800; }
 h2 { margin: 8px 0 16px; font-size: clamp(28px, 4vw, 42px); line-height: 1.14; letter-spacing: -.025em; }
 .split { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: center; }
-.about-visual { height: 420px; border-radius: 12px; background: #d8e7fa url("/images/about-placeholder.svg") center/cover no-repeat; overflow: hidden; }
-.visual-block { height: 100%; position: relative; background: linear-gradient(145deg, #8db6eb, #b9cce8); }
-.visual-tag { position: absolute; left: 18px; bottom: 16px; width: 230px; padding: 14px; border-radius: 8px; background: white; font-size: 12px; box-shadow: 0 10px 24px rgba(40,70,120,.12); }
+.about-visual { height: 420px; border-radius: 12px; background: #d8e7fa url("/images/tim-olahraga-idn.jpg") center/cover no-repeat; overflow: hidden; }
+.visual-block { height: 100%; position: relative; background: linear-gradient(180deg, rgba(16, 36, 68, 0.02) 55%, rgba(16, 36, 68, 0.28) 100%); }
+.visual-tag { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); display: grid; gap: 3px; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 12px 28px rgba(16,36,68,.16); }
+.visual-tag-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--brand); }
+.visual-tag-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #16b364; }
+.visual-tag strong { font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.015em; line-height: 1.25; }
+.visual-tag small { font-size: 12px; color: var(--muted); line-height: 1.4; }
 .split p { color: var(--muted); line-height: 1.75; }
 .check-list { padding: 0; list-style: none; display: grid; gap: 10px; color: #344054; }
 .check-list li::before { content: "✓"; color: #1a74dc; margin-right: 9px; font-weight: 900; }

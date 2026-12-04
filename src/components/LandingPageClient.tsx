@@ -12,6 +12,7 @@ export type PublicNewsItem = {
   content: string;
   date: string;
   thumbnail_path?: string;
+  thumbnail_position?: string;
 };
 
 function Icon({ name }: { name: string }) {
@@ -165,7 +166,7 @@ export default function LandingPageClient({
                 <div><dt>12+</dt><dd>Prestasi</dd></div>
               </dl>
             </div>
-            <div className="hero-art" aria-label="Ilustrasi fasilitas olahraga">
+            <div className="hero-art" role="img" aria-label="Foto fasilitas lapangan IDN Sport">
               <span className="art-label">Dibina dengan latihan terarah</span>
               <div className="floating-card">
                 <strong>Fasilitas Lengkap</strong>
@@ -177,9 +178,13 @@ export default function LandingPageClient({
 
         <section id="tentang" className="section">
           <div className="container split">
-            <div className="about-visual" aria-label="Visual pembinaan olahraga">
+            <div className="about-visual" role="img" aria-label="Foto Tim Olahraga IDN">
               <div className="visual-block">
-                <span className="visual-tag">Tim Olahraga IDN</span>
+                <div className="visual-tag">
+                  <span className="visual-tag-badge">IDN Sport Center</span>
+                  <strong>Tim Olahraga IDN</strong>
+                  <small>Solid, disiplin, dan siap berprestasi</small>
+                </div>
               </div>
             </div>
             <div>
@@ -236,7 +241,10 @@ export default function LandingPageClient({
                     className="news-image"
                     style={
                       item.thumbnail_path
-                        ? { backgroundImage: `url("${item.thumbnail_path}")` }
+                        ? {
+                            backgroundImage: `url("${item.thumbnail_path}")`,
+                            backgroundPosition: item.thumbnail_position ?? "center",
+                          }
                         : undefined
                     }
                     aria-hidden="true"
@@ -341,7 +349,16 @@ export default function LandingPageClient({
               </button>
             </div>
             {activeArticle.thumbnail_path && (
-              <img className="modal-image" src={activeArticle.thumbnail_path} alt={activeArticle.title} />
+              <img
+                className="modal-image"
+                src={activeArticle.thumbnail_path}
+                alt={activeArticle.title}
+                style={
+                  activeArticle.thumbnail_position
+                    ? { objectPosition: activeArticle.thumbnail_position }
+                    : undefined
+                }
+              />
             )}
             <p className="modal-body">{activeArticle.content}</p>
           </div>

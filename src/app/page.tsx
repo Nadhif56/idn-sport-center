@@ -40,6 +40,8 @@ async function getPublishedNews(): Promise<PublicNewsItem[]> {
     excerpt: item.excerpt,
     content: item.excerpt,
     date: item.date,
+    thumbnail_path: item.thumbnail_path,
+    thumbnail_position: item.thumbnail_position,
   }));
 }
 

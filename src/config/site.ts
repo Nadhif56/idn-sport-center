@@ -31,23 +31,35 @@ export const services = [
   },
 ];
 
-export const newsItems = [
+export const newsItems: {
+  category: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  thumbnail_path?: string;
+  thumbnail_position?: string;
+}[] = [
   {
     category: "Berita",
     title: "Tim Futsal IDN Juara Turnamen Pelajar",
     excerpt: "Garis prestasi panjang dari tim pelajar dengan dukungan latihan.",
     date: "18 Juli 2026",
+    thumbnail_path: "/images/news-futsal-juara.jpg",
+    thumbnail_position: "center 58%",
   },
   {
     category: "Prestasi",
     title: "Pekan Olahraga Siswa Sesi Kedua",
     excerpt: "Laporan perkembangan atlet muda dalam kompetisi internal.",
     date: "12 Juli 2026",
+    thumbnail_path: "/images/news-pekan-olahraga.jpg",
+    thumbnail_position: "center 28%",
   },
   {
     category: "Berita",
     title: "Lapangan Basket Baru Siap Digunakan",
     excerpt: "Fasilitas baru mendukung pembinaan siswa setiap minggunya.",
     date: "5 Juli 2026",
+    thumbnail_path: "/images/news-lapangan-basket.jpg",
   },
 ];
