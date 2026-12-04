@@ -12,6 +12,7 @@ type Props = {
 
 const navItems = [
   { href: "/dashboard", label: "Ringkasan" },
+  { href: "/dashboard/registrations", label: "Pendaftaran" },
   { href: "/dashboard/users", label: "Manajemen User" },
   { href: "/dashboard/roles", label: "Manajemen Role" },
   { href: "/dashboard/news", label: "Berita" },

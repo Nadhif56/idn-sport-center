@@ -11,6 +11,10 @@ export default async function DashboardPage() {
   return (
     <DashboardShell userName={session.name} title={`Halo, ${session.name}`} subtitle="Dashboard Admin">
       <div className="dashboard-grid">
+        <a className="dashboard-card" href="/dashboard/registrations">
+          <strong>Pendaftaran Masuk</strong>
+          <span>Lihat formulir pendaftaran siswa dan hubungi via WhatsApp.</span>
+        </a>
         <a className="dashboard-card" href="/dashboard/users">
           <strong>Manajemen User</strong>
           <span>Lihat, cari, ubah role, aktif/nonaktifkan, dan hapus akun pengguna.</span>
