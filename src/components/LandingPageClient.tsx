@@ -108,7 +108,6 @@ export default function LandingPageClient({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
   const [regStatus, setRegStatus] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [registrations, setRegistrations] = useState<PublicRegistrationItem[]>(initialRegistrations);
   const [sportFilter, setSportFilter] = useState("Semua");
