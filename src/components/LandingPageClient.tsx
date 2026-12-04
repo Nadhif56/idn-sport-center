@@ -15,6 +15,14 @@ export type PublicNewsItem = {
   thumbnail_position?: string;
 };
 
+export type PublicRegistrationItem = {
+  id: string;
+  name: string;
+  sport: string;
+  status: string;
+  created_at: string;
+};
+
 function Icon({ name }: { name: string }) {
   if (name === "menu") {
     return (
@@ -90,14 +98,23 @@ function Icon({ name }: { name: string }) {
 export default function LandingPageClient({
   session,
   news,
+  initialRegistrations,
 }: {
   session: SessionUser | null;
   news: PublicNewsItem[];
+  initialRegistrations: PublicRegistrationItem[];
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [regStatus, setRegStatus] = useState<{ type: "ok" | "error"; text: string } | null>(null);
+  const [registrations, setRegistrations] = useState<PublicRegistrationItem[]>(initialRegistrations);
+  const [sportFilter, setSportFilter] = useState("Semua");
   const [activeArticle, setActiveArticle] = useState<PublicNewsItem | null>(null);
+
+  const filteredRegistrations =
+    sportFilter === "Semua"
+      ? registrations
+      : registrations.filter((item) => item.sport === sportFilter);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
@@ -299,6 +316,11 @@ export default function LandingPageClient({
                       text: "Terima kasih! Pendaftaran Anda sudah tersimpan. Tim IDN Sport akan segera menghubungi Anda.",
                     });
                     formElement.reset();
+                    const listRes = await fetch("/api/registrations?scope=public", { cache: "no-store" });
+                    if (listRes.ok) {
+                      const listData = await listRes.json();
+                      setRegistrations(listData.registrations ?? []);
+                    }
                   }
                 } catch {
                   setRegStatus({
@@ -335,6 +357,72 @@ export default function LandingPageClient({
                 </p>
               )}
             </form>
+          </div>
+
+          <div className="container public-registrations">
+            <div className="public-reg-head">
+              <div>
+                <h3>Siswa yang Sudah Mendaftar ({filteredRegistrations.length})</h3>
+                <p className="muted-text">Daftar pendaftar terbaru (nomor ponsel disembunyikan demi privasi).</p>
+              </div>
+              <div>
+                <label htmlFor="public-sport-filter" className="sr-only">Filter cabang olahraga</label>
+                <select
+                  id="public-sport-filter"
+                  value={sportFilter}
+                  onChange={(e) => setSportFilter(e.target.value)}
+                  className="public-filter-select"
+                >
+                  <option value="Semua">Semua Cabang</option>
+                  {["Futsal", "Basket", "Renang", "Panahan", "Badminton", "Volly"].map((sport) => (
+                    <option key={sport} value={sport}>{sport}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {filteredRegistrations.length === 0 ? (
+              <p className="empty-state">Belum ada siswa yang mendaftar untuk kategori ini.</p>
+            ) : (
+              <div className="table-wrap public-reg-table">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Nama Siswa</th>
+                      <th>Cabang Olahraga</th>
+                      <th>Status</th>
+                      <th>Tanggal Daftar</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredRegistrations.map((item) => (
+                      <tr key={item.id}>
+                        <td><strong>{item.name}</strong></td>
+                        <td><span className="badge badge-info">{item.sport}</span></td>
+                        <td>
+                          <span className={`badge ${item.status === "selesai" ? "badge-ok" : "badge-muted"}`}>
+                            {item.status === "dihubungi"
+                              ? "Sudah Dihubungi"
+                              : item.status === "selesai"
+                                ? "Selesai"
+                                : "Terdaftar"}
+                          </span>
+                        </td>
+                        <td>
+                          {item.created_at
+                            ? new Date(item.created_at).toLocaleDateString("id-ID", {
+                                day: "numeric",
+                                month: "short",
+                                year: "numeric",
+                              })
+                            : "-"}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         </section>
 

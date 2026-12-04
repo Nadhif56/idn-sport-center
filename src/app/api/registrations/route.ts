@@ -12,8 +12,25 @@ export type RegistrationRecord = {
   created_at: string;
 };
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const scope = searchParams.get("scope");
+
+    if (scope === "public") {
+      const result = await appsScriptRequest<RegistrationRecord[]>("Registrations", "read");
+      const items = (result.data ?? [])
+        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
+        .map((item) => ({
+          id: String(item.id),
+          name: String(item.name),
+          sport: String(item.sport),
+          status: String(item.status || "baru"),
+          created_at: String(item.created_at || ""),
+        }));
+      return NextResponse.json({ registrations: items });
+    }
+
     const admin = await requireAdmin();
     if (!admin) return NextResponse.json({ error: "Akses ditolak." }, { status: 403 });
     const result = await appsScriptRequest<RegistrationRecord[]>("Registrations", "read");
