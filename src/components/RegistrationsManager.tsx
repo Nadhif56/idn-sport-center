@@ -12,10 +12,13 @@ type RegistrationItem = {
   created_at: string;
 };
 
-function toWhatsAppUrl(phone: string, name: string, sport: string) {
-  let digits = phone.replace(/[^0-9]/g, "");
+function toWhatsAppUrl(phone: unknown, name: string, sport: string) {
+  let digits = String(phone ?? "").replace(/[^0-9]/g, "");
+  if (!digits) return null;
   if (digits.startsWith("0")) {
     digits = `62${digits.slice(1)}`;
+  } else if (digits.startsWith("8")) {
+    digits = `62${digits}`;
   }
   const text = encodeURIComponent(
     `Assalamu'alaikum ${name}, kami dari tim IDN Sport Center menindaklanjuti pendaftaran cabang olahraga ${sport}.`,
@@ -173,14 +176,18 @@ export default function RegistrationsManager() {
                   </td>
                   <td>{item.created_at ? new Date(item.created_at).toLocaleDateString("id-ID") : "-"}</td>
                   <td className="table-actions">
-                    <a
-                      className="btn-sm"
-                      href={toWhatsAppUrl(item.phone, item.name, item.sport)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Hubungi WA
-                    </a>
+                    {toWhatsAppUrl(item.phone, item.name, item.sport) ? (
+                      <a
+                        className="btn-sm"
+                        href={toWhatsAppUrl(item.phone, item.name, item.sport) ?? "#"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Hubungi WA
+                      </a>
+                    ) : (
+                      <span className="btn-sm" aria-disabled="true">Nomor kosong</span>
+                    )}
                     <button
                       type="button"
                       className="btn-sm btn-danger"

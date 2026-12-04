@@ -12,31 +12,46 @@ export type RegistrationRecord = {
   created_at: string;
 };
 
+type SpreadsheetRegistration = Record<string, unknown>;
+
+function normalizeRegistration(item: SpreadsheetRegistration): RegistrationRecord {
+  return {
+    id: String(item.id ?? ""),
+    name: String(item.name ?? ""),
+    phone: String(item.phone ?? ""),
+    sport: String(item.sport ?? ""),
+    message: String(item.message ?? ""),
+    status: String(item.status || "baru"),
+    created_at: String(item.created_at ?? ""),
+  };
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const scope = searchParams.get("scope");
 
     if (scope === "public") {
-      const result = await appsScriptRequest<RegistrationRecord[]>("Registrations", "read");
+      const result = await appsScriptRequest<SpreadsheetRegistration[]>("Registrations", "read");
       const items = (result.data ?? [])
-        .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)))
-        .map((item) => ({
-          id: String(item.id),
-          name: String(item.name),
-          sport: String(item.sport),
-          status: String(item.status || "baru"),
-          created_at: String(item.created_at || ""),
+        .map(normalizeRegistration)
+        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+        .map(({ id, name, sport, status, created_at }) => ({
+          id,
+          name,
+          sport,
+          status,
+          created_at,
         }));
       return NextResponse.json({ registrations: items });
     }
 
     const admin = await requireAdmin();
     if (!admin) return NextResponse.json({ error: "Akses ditolak." }, { status: 403 });
-    const result = await appsScriptRequest<RegistrationRecord[]>("Registrations", "read");
-    const items = (result.data ?? []).sort((a, b) =>
-      String(b.created_at).localeCompare(String(a.created_at)),
-    );
+    const result = await appsScriptRequest<SpreadsheetRegistration[]>("Registrations", "read");
+    const items = (result.data ?? [])
+      .map(normalizeRegistration)
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
     return NextResponse.json({ registrations: items });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Gagal memuat data pendaftaran.";
