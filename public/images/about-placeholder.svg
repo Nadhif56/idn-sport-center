@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="700" viewBox="0 0 800 700">
+  <rect width="800" height="700" fill="#b4cae8"/>
+  <rect x="110" y="120" width="580" height="460" rx="18" fill="#dce8f8" opacity=".7"/>
+  <text x="400" y="350" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">Tentang IDN Sport</text>
+  <text x="400" y="388" text-anchor="middle" fill="#edf4ff" font-family="Arial,sans-serif" font-size="18">Ukuran ideal: 800 x 700 px</text>
+</svg>

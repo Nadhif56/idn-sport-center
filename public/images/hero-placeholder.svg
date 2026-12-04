@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <rect width="900" height="700" fill="#9abced"/>
+  <circle cx="450" cy="430" r="280" fill="#dce8f8" opacity=".35"/>
+  <text x="450" y="350" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="26" font-weight="700">Hero IDN Sport</text>
+  <text x="450" y="388" text-anchor="middle" fill="#edf4ff" font-family="Arial,sans-serif" font-size="18">Ukuran ideal: 900 x 700 px</text>
+</svg>
