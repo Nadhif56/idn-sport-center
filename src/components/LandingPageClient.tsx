@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import Reveal from "@/components/Reveal";
 import { siteConfig } from "@/config/site";
 import type { SessionUser } from "@/lib/session";
@@ -120,6 +120,44 @@ export default function LandingPageClient({
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" }).catch(() => undefined);
     window.location.reload();
+  }
+
+  async function handleRegistrationSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    setSubmitting(true);
+    setRegStatus(null);
+    try {
+      const response = await fetch("/api/registrations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData)),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Gagal mengirim pendaftaran.");
+      }
+      form.reset();
+      setRegStatus({
+        type: "ok",
+        text: "Terima kasih. Pendaftaran Anda berhasil dikirim kepada tim IDN Sport.",
+      });
+      const listRes = await fetch("/api/registrations?scope=public", { cache: "no-store" });
+      if (listRes.ok) {
+        const listData = await listRes.json();
+        if (Array.isArray(listData.registrations)) {
+          setRegistrations(listData.registrations);
+        }
+      }
+    } catch (error) {
+      setRegStatus({
+        type: "error",
+        text: error instanceof Error ? error.message : "Gagal mengirim pendaftaran.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -305,38 +343,41 @@ export default function LandingPageClient({
 
         <section id="daftar" className="section section-soft">
           <div className="container registration-grid">
-            <div>
-              <p className="section-kicker">Hubungi Kami</p>
-              <h2>Siap Bergabung dengan IDN Sport Center?</h2>
-              <p>Isi formulir pendaftaran awal. Tim kami akan menghubungi Anda untuk informasi jadwal dan pembinaan lebih lanjut.</p>
-            </div>
-            <form
-              className="registration-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                setSubmitted(true);
-              }}
-            >
-              <label htmlFor="name">Nama lengkap</label>
-              <input id="name" name="name" type="text" placeholder="Nama siswa" required />
-              <label htmlFor="phone">Nomor ponsel</label>
-              <input id="phone" name="phone" type="tel" placeholder="Contoh: 0812..." required />
-              <label htmlFor="sport">Pilih cabang olahraga</label>
-              <select id="sport" name="sport" defaultValue="" required>
-                <option value="" disabled>Pilih cabang olahraga</option>
-                {["Futsal", "Basket", "Renang", "Panahan", "Badminton", "Volly"].map((sport) => (
-                  <option key={sport}>{sport}</option>
-                ))}
-              </select>
-              <label htmlFor="message">Pesan</label>
-              <textarea id="message" name="message" rows={4} placeholder="Pesan Anda" />
-              <button className="button button-primary" type="submit">Kirim Pendaftaran</button>
-              {submitted && (
-                <p className="form-status" role="status">
-                  Terima kasih. Formulir Anda siap diteruskan kepada tim IDN Sport.
-                </p>
-              )}
-            </form>
+            <Reveal animation="animate__fadeInUp">
+              <div>
+                <p className="section-kicker">Hubungi Kami</p>
+                <h2>Siap Bergabung dengan IDN Sport Center?</h2>
+                <p>Isi formulir pendaftaran awal. Tim kami akan menghubungi Anda untuk informasi jadwal dan pembinaan lebih lanjut.</p>
+              </div>
+            </Reveal>
+            <Reveal animation="animate__fadeInUp" delayMs={80}>
+              <form className="registration-form" onSubmit={handleRegistrationSubmit}>
+                <label htmlFor="name">Nama lengkap</label>
+                <input id="name" name="name" type="text" placeholder="Nama siswa" minLength={2} required />
+                <label htmlFor="phone">Nomor ponsel</label>
+                <input id="phone" name="phone" type="tel" placeholder="Contoh: 0812..." required />
+                <label htmlFor="sport">Pilih cabang olahraga</label>
+                <select id="sport" name="sport" defaultValue="" required>
+                  <option value="" disabled>Pilih cabang olahraga</option>
+                  {["Futsal", "Basket", "Renang", "Panahan", "Badminton", "Volly"].map((sport) => (
+                    <option key={sport}>{sport}</option>
+                  ))}
+                </select>
+                <label htmlFor="message">Pesan</label>
+                <textarea id="message" name="message" rows={4} placeholder="Pesan Anda" />
+                <button className="button button-primary" type="submit" disabled={submitting}>
+                  {submitting ? "Mengirim..." : "Kirim Pendaftaran"}
+                </button>
+                {regStatus && (
+                  <p
+                    className={`form-status animate__animated animate__fadeIn animate__faster${regStatus.type === "error" ? " form-status-error" : ""}`}
+                    role={regStatus.type === "error" ? "alert" : "status"}
+                  >
+                    {regStatus.text}
+                  </p>
+                )}
+              </form>
+            </Reveal>
           </div>
 
           <div className="container public-registrations">
