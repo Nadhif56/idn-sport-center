@@ -1,7 +1,9 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { ReactNode, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Props = {
   userName: string;
@@ -34,24 +36,25 @@ export default function DashboardShell({ userName, title, subtitle, children }: 
     <main className="dashboard">
       <aside>
         <div>
-          <a className="brand" href="/">
+          <Link className="brand" href="/">
             <span className="brand-mark">IDN</span>
             <span>Sport Center</span>
-          </a>
+          </Link>
         </div>
         <nav aria-label="Menu dashboard">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className={pathname === item.href ? "active" : ""}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="aside-footer">
-          <a className="aside-link" href="/">Lihat Website</a>
+          <ThemeToggle />
+          <Link className="aside-link" href="/">Lihat Website</Link>
           <button
             type="button"
             className="button button-secondary aside-logout"

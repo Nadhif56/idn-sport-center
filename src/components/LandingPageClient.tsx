@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Reveal from "@/components/Reveal";
+import ThemeToggle from "@/components/ThemeToggle";
 import { siteConfig } from "@/config/site";
 import type { SessionUser } from "@/lib/session";
 
@@ -107,6 +108,7 @@ export default function LandingPageClient({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [regStatus, setRegStatus] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [registrations, setRegistrations] = useState<PublicRegistrationItem[]>(initialRegistrations);
   const [sportFilter, setSportFilter] = useState("Semua");
@@ -184,6 +186,7 @@ export default function LandingPageClient({
             <a href="#pelayanan" onClick={() => setMenuOpen(false)}>Galeri</a>
             <a href="#daftar" onClick={() => setMenuOpen(false)}>Daftar</a>
             <a href="#lokasi" onClick={() => setMenuOpen(false)}>Kontak</a>
+            <ThemeToggle />
             {session ? (
               <>
                 {session.role === "admin" ? (

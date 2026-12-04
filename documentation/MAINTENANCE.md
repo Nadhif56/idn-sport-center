@@ -15,3 +15,5 @@
 - 2026-12-04: Menghubungkan formulir pendaftaran di landing page ke Google Spreadsheet (`Registrations` di `setup.gs`, `/api/registrations`) dan menambahkan menu Pendaftaran Masuk di `/dashboard/registrations` lengkap dengan tombol Hubungi WA.
 - 2026-12-04: Menambahkan daftar publik "Siswa yang Sudah Mendaftar" di landing page (dengan filter cabang olahraga dan penyembunyian nomor ponsel demi privasi).
 - 2026-12-04: Memperbaiki TypeError `.replace()` pada nomor pendaftar bertipe angka; string data pendaftaran dinormalisasi saat dibaca.
+- 2026-12-04: Menambahkan toggle mode pagi/gelap di landing page, login, dan dashboard. Preferensi disimpan di browser dan dipertahankan setelah refresh.
+- 2026-12-04: Menghilangkan kilatan tema terang saat perpindahan dashboard dengan navigasi client-side dan menerapkan preferensi tersimpan sebelum halaman dirender.

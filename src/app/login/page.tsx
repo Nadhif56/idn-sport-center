@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"login" | "register">("login");
@@ -35,6 +36,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
+      <ThemeToggle />
       <form className="auth-card animate__animated animate__fadeInUp animate__faster" onSubmit={submit}>
         <a className="brand" href="/"><span className="brand-mark">IDN</span><span>Sport Center</span></a>
         <h1>{mode === "login" ? "Masuk" : "Daftar Akun"}</h1>
