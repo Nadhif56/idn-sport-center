@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Reveal from "@/components/Reveal";
 import { siteConfig } from "@/config/site";
 import type { SessionUser } from "@/lib/session";
 
@@ -121,7 +122,7 @@ export default function LandingPageClient({
           >
             <Icon name="menu" />
           </button>
-          <nav id="main-navigation" className={menuOpen ? "nav-open" : ""} aria-label="Navigasi utama">
+          <nav id="main-navigation" className={menuOpen ? "nav-open animate__animated animate__fadeInDown animate__faster" : ""} aria-label="Navigasi utama">
             <a href="#beranda" onClick={() => setMenuOpen(false)}>Beranda</a>
             <a href="#tentang" onClick={() => setMenuOpen(false)}>Tentang</a>
             <a href="#pelayanan" onClick={() => setMenuOpen(false)}>Galeri</a>
@@ -153,22 +154,26 @@ export default function LandingPageClient({
         <section id="beranda" className="hero">
           <div className="container hero-grid">
             <div className="hero-copy">
-              <p className="eyebrow"><span /> Pusat Olahraga Santri</p>
-              <h1>Bangun Fisik Kuat dan Mental Juara di IDN Boarding School</h1>
-              <p>{siteConfig.description}</p>
-              <div className="hero-actions">
+              <p className="eyebrow animate__animated animate__fadeIn"><span /> Pusat Olahraga Santri</p>
+              <h1 className="animate__animated animate__fadeInUp" style={{ animationDelay: "50ms" }}>
+                Bangun Fisik Kuat dan Mental Juara di IDN Boarding School
+              </h1>
+              <p className="animate__animated animate__fadeInUp" style={{ animationDelay: "110ms" }}>
+                {siteConfig.description}
+              </p>
+              <div className="hero-actions animate__animated animate__fadeInUp" style={{ animationDelay: "170ms" }}>
                 <a className="button button-primary" href="#daftar">Daftar Sekarang</a>
                 <a className="button button-secondary" href="#pelayanan">Lihat Cabang Olahraga</a>
               </div>
-              <dl className="stats" aria-label="Statistik IDN Sport">
+              <dl className="stats animate__animated animate__fadeInUp" style={{ animationDelay: "230ms" }} aria-label="Statistik IDN Sport">
                 <div><dt>6</dt><dd>Cabang Olahraga</dd></div>
                 <div><dt>300+</dt><dd>Siswa Aktif</dd></div>
                 <div><dt>12+</dt><dd>Prestasi</dd></div>
               </dl>
             </div>
-            <div className="hero-art" role="img" aria-label="Foto fasilitas lapangan IDN Sport">
+            <div className="hero-art animate__animated animate__fadeIn" style={{ animationDelay: "100ms" }} role="img" aria-label="Foto fasilitas lapangan IDN Sport">
               <span className="art-label">Dibina dengan latihan terarah</span>
-              <div className="floating-card">
+              <div className="floating-card animate__animated animate__fadeInUp" style={{ animationDelay: "260ms" }}>
                 <strong>Fasilitas Lengkap</strong>
                 <small>Lapangan, gym, dan ruangan latihan</small>
               </div>
@@ -178,33 +183,39 @@ export default function LandingPageClient({
 
         <section id="tentang" className="section">
           <div className="container split">
-            <div className="about-visual" role="img" aria-label="Foto Tim Olahraga IDN">
-              <div className="visual-block">
-                <div className="visual-tag">
-                  <span className="visual-tag-badge">IDN Sport Center</span>
-                  <strong>Tim Olahraga IDN</strong>
-                  <small>Solid, disiplin, dan siap berprestasi</small>
+            <Reveal animation="animate__fadeInUp">
+              <div className="about-visual" role="img" aria-label="Foto Tim Olahraga IDN">
+                <div className="visual-block">
+                  <Reveal animation="animate__fadeIn" delayMs={180} className="visual-tag">
+                    <span className="visual-tag-badge">IDN Sport Center</span>
+                    <strong>Tim Olahraga IDN</strong>
+                    <small>Solid, disiplin, dan siap berprestasi</small>
+                  </Reveal>
                 </div>
               </div>
-            </div>
-            <div>
-              <p className="section-kicker">Tentang Kami</p>
-              <h2>Wadah Pembinaan Olahraga Santri</h2>
-              <p>{siteConfig.about}</p>
-              <ul className="check-list">
-                <li>Pembinaan konsisten dari pelatih berpengalaman</li>
-                <li>Jadwal terintegrasi dengan kegiatan sekolah</li>
-                <li>Membentuk karakter, disiplin, dan sportivitas</li>
-              </ul>
-            </div>
+            </Reveal>
+            <Reveal animation="animate__fadeInUp" delayMs={90}>
+              <div>
+                <p className="section-kicker">Tentang Kami</p>
+                <h2>Wadah Pembinaan Olahraga Santri</h2>
+                <p>{siteConfig.about}</p>
+                <ul className="check-list">
+                  <li>Pembinaan konsisten dari pelatih berpengalaman</li>
+                  <li>Jadwal terintegrasi dengan kegiatan sekolah</li>
+                  <li>Membentuk karakter, disiplin, dan sportivitas</li>
+                </ul>
+              </div>
+            </Reveal>
           </div>
         </section>
 
         <section id="pelayanan" className="section section-soft">
           <div className="container">
-            <p className="section-kicker">Galang Olahraga</p>
-            <h2>Pilih Cabang Olahraga Sesuai Minat Kamu</h2>
-            <p className="section-lead">Semua cabang dibina oleh pelatih berkompeten dan memiliki jadwal latihan rutin.</p>
+            <Reveal animation="animate__fadeInUp">
+              <p className="section-kicker">Galang Olahraga</p>
+              <h2>Pilih Cabang Olahraga Sesuai Minat Kamu</h2>
+              <p className="section-lead">Semua cabang dibina oleh pelatih berkompeten dan memiliki jadwal latihan rutin.</p>
+            </Reveal>
             <div className="service-grid">
               {[
                 ["Futsal", "futsal", "Latihan untuk mempertajam strategi tim dan stamina."],
@@ -213,13 +224,15 @@ export default function LandingPageClient({
                 ["Panahan", "panahan", "Fokus pada konsentrasi dan teknik panahan."],
                 ["Badminton", "badminton", "Latihan footwork, servis, dan partai kompetitif."],
                 ["Volly", "volly", "Latihan smash, passing, dan koordinasi tim."],
-              ].map(([title, icon, text]) => (
-                <article className="service-card" key={title}>
-                  <div className="service-icon" aria-hidden="true"><Icon name={icon} /></div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <button type="button" onClick={() => document.querySelector("#daftar")?.scrollIntoView({ behavior: "smooth" })}>Daftar sekarang</button>
-                </article>
+              ].map(([title, icon, text], index) => (
+                <Reveal key={title} animation="animate__fadeInUp" delayMs={index * 50}>
+                  <article className="service-card">
+                    <div className="service-icon" aria-hidden="true"><Icon name={icon} /></div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <button type="button" onClick={() => document.querySelector("#daftar")?.scrollIntoView({ behavior: "smooth" })}>Daftar sekarang</button>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -227,42 +240,46 @@ export default function LandingPageClient({
 
         <section className="section">
           <div className="container">
-            <div className="section-heading">
-              <div>
-                <p className="section-kicker">Berita dan Prestasi</p>
-                <h2>Kabar Terbaru dari Lapangan</h2>
+            <Reveal animation="animate__fadeInUp">
+              <div className="section-heading">
+                <div>
+                  <p className="section-kicker">Berita dan Prestasi</p>
+                  <h2>Kabar Terbaru dari Lapangan</h2>
+                </div>
+                <a href="#berita">Lihat semua berita</a>
               </div>
-              <a href="#berita">Lihat semua berita</a>
-            </div>
+            </Reveal>
             <div id="berita" className="news-grid">
-              {news.map((item) => (
-                <article className="news-card" key={item.id}>
-                  <div
-                    className="news-image"
-                    style={
-                      item.thumbnail_path
-                        ? {
-                            backgroundImage: `url("${item.thumbnail_path}")`,
-                            backgroundPosition: item.thumbnail_position ?? "center",
-                          }
-                        : undefined
-                    }
-                    aria-hidden="true"
-                  >
-                    <span>{item.category}</span>
-                  </div>
-                  <p className="news-meta">{item.category} <span>•</span> {item.date}</p>
-                  <h3>{item.title}</h3>
-                  <p>{item.excerpt}</p>
-                  <button
-                    type="button"
-                    className="news-read-btn"
-                    onClick={() => setActiveArticle(item)}
-                    aria-label={`Baca ${item.title}`}
-                  >
-                    Baca selengkapnya
-                  </button>
-                </article>
+              {news.map((item, index) => (
+                <Reveal key={item.id} animation="animate__fadeInUp" delayMs={index * 60}>
+                  <article className="news-card">
+                    <div
+                      className="news-image"
+                      style={
+                        item.thumbnail_path
+                          ? {
+                              backgroundImage: `url("${item.thumbnail_path}")`,
+                              backgroundPosition: item.thumbnail_position ?? "center",
+                            }
+                          : undefined
+                      }
+                      aria-hidden="true"
+                    >
+                      <span>{item.category}</span>
+                    </div>
+                    <p className="news-meta">{item.category} <span>•</span> {item.date}</p>
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+                    <button
+                      type="button"
+                      className="news-read-btn"
+                      onClick={() => setActiveArticle(item)}
+                      aria-label={`Baca ${item.title}`}
+                    >
+                      Baca selengkapnya
+                    </button>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -270,55 +287,63 @@ export default function LandingPageClient({
 
         <section id="daftar" className="section section-soft">
           <div className="container registration-grid">
-            <div>
-              <p className="section-kicker">Hubungi Kami</p>
-              <h2>Siap Bergabung dengan IDN Sport Center?</h2>
-              <p>Isi formulir pendaftaran awal. Tim kami akan menghubungi Anda untuk informasi jadwal dan pembinaan lebih lanjut.</p>
-            </div>
-            <form
-              className="registration-form"
-              onSubmit={(event) => {
-                event.preventDefault();
-                setSubmitted(true);
-              }}
-            >
-              <label htmlFor="name">Nama lengkap</label>
-              <input id="name" name="name" type="text" placeholder="Nama siswa" required />
-              <label htmlFor="phone">Nomor ponsel</label>
-              <input id="phone" name="phone" type="tel" placeholder="Contoh: 0812..." required />
-              <label htmlFor="sport">Pilih cabang olahraga</label>
-              <select id="sport" name="sport" defaultValue="" required>
-                <option value="" disabled>Pilih cabang olahraga</option>
-                {["Futsal", "Basket", "Renang", "Panahan", "Badminton", "Volly"].map((sport) => (
-                  <option key={sport}>{sport}</option>
-                ))}
-              </select>
-              <label htmlFor="message">Pesan</label>
-              <textarea id="message" name="message" rows={4} placeholder="Pesan Anda" />
-              <button className="button button-primary" type="submit">Kirim Pendaftaran</button>
-              {submitted && (
-                <p className="form-status" role="status">
-                  Terima kasih. Formulir Anda siap diteruskan kepada tim IDN Sport.
-                </p>
-              )}
-            </form>
+            <Reveal animation="animate__fadeInUp">
+              <div>
+                <p className="section-kicker">Hubungi Kami</p>
+                <h2>Siap Bergabung dengan IDN Sport Center?</h2>
+                <p>Isi formulir pendaftaran awal. Tim kami akan menghubungi Anda untuk informasi jadwal dan pembinaan lebih lanjut.</p>
+              </div>
+            </Reveal>
+            <Reveal animation="animate__fadeInUp" delayMs={80}>
+              <form
+                className="registration-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  setSubmitted(true);
+                }}
+              >
+                <label htmlFor="name">Nama lengkap</label>
+                <input id="name" name="name" type="text" placeholder="Nama siswa" required />
+                <label htmlFor="phone">Nomor ponsel</label>
+                <input id="phone" name="phone" type="tel" placeholder="Contoh: 0812..." required />
+                <label htmlFor="sport">Pilih cabang olahraga</label>
+                <select id="sport" name="sport" defaultValue="" required>
+                  <option value="" disabled>Pilih cabang olahraga</option>
+                  {["Futsal", "Basket", "Renang", "Panahan", "Badminton", "Volly"].map((sport) => (
+                    <option key={sport}>{sport}</option>
+                  ))}
+                </select>
+                <label htmlFor="message">Pesan</label>
+                <textarea id="message" name="message" rows={4} placeholder="Pesan Anda" />
+                <button className="button button-primary" type="submit">Kirim Pendaftaran</button>
+                {submitted && (
+                  <p className="form-status animate__animated animate__fadeIn animate__faster" role="status">
+                    Terima kasih. Formulir Anda siap diteruskan kepada tim IDN Sport.
+                  </p>
+                )}
+              </form>
+            </Reveal>
           </div>
         </section>
 
         <section id="lokasi" className="section">
           <div className="container location-grid">
-            <div>
-              <p className="section-kicker">Lokasi Kami</p>
-              <h2>{siteConfig.name} Center</h2>
-              <address>{siteConfig.address}</address>
-            </div>
-            <iframe
-              src={siteConfig.mapEmbed}
-              title="Lokasi SMK IDN Boarding School"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            <Reveal animation="animate__fadeInUp">
+              <div>
+                <p className="section-kicker">Lokasi Kami</p>
+                <h2>{siteConfig.name} Center</h2>
+                <address>{siteConfig.address}</address>
+              </div>
+            </Reveal>
+            <Reveal animation="animate__fadeIn" delayMs={80}>
+              <iframe
+                src={siteConfig.mapEmbed}
+                title="Lokasi SMK IDN Boarding School"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </Reveal>
           </div>
         </section>
       </main>
@@ -337,8 +362,8 @@ export default function LandingPageClient({
       </footer>
 
       {activeArticle && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
-          <div className="modal-card">
+        <div className="modal-backdrop animate__animated animate__fadeIn animate__faster" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+          <div className="modal-card animate__animated animate__zoomIn animate__faster">
             <div className="modal-head">
               <div>
                 <p className="news-meta">{activeArticle.category} • {activeArticle.date}</p>

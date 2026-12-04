@@ -35,7 +35,7 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
-      <form className="auth-card" onSubmit={submit}>
+      <form className="auth-card animate__animated animate__fadeInUp animate__faster" onSubmit={submit}>
         <a className="brand" href="/"><span className="brand-mark">IDN</span><span>Sport Center</span></a>
         <h1>{mode === "login" ? "Masuk" : "Daftar Akun"}</h1>
         {mode === "register" && (
@@ -55,7 +55,7 @@ export default function LoginPage() {
           minLength={6}
           required
         />
-        {message && <p role="alert" className="auth-error">{message}</p>}
+        {message && <p role="alert" className="auth-error animate__animated animate__headShake animate__faster">{message}</p>}
         <button className="button button-primary" disabled={loading} type="submit">
           {loading ? "Memproses..." : mode === "login" ? "Masuk" : "Daftar"}
         </button>
